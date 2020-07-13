@@ -1,12 +1,16 @@
 * exclude gene families with high intraspecific variance:
 
+``
 while read line; do if grep -wvE "[0-9]{3}"; then echo $line; fi; done < gene_families_raw.lst > gene_families_less100.lst
+``
 
 ---
 
 * exclude lineage specific gene families:
 
+``
 while read line; do a=$(echo $line | grep -wo "0" | wc -c); if [[ $a -le 24 ]]; then echo $line > gene_families_less100_over2otus.lst; fi; done < gene_families_less100.lst
+``
 
 ---
 
