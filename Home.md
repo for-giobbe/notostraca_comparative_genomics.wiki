@@ -8,7 +8,11 @@ while read line; do echo -e "NA\t$line" >> gene_families_less100_over2otus.ref.l
 
 
 
-CAFE comands:
+* CAFE comands:
+
+
+
+---
 ``
 #!cafe
 load -i gene_families_def.lst -t 4 -l one_rate_log     
@@ -18,8 +22,9 @@ report one_rate_report
 ``
 
 
+---
+* Extract just gene fams expansion relative to branch 15:
 
-Extract just gene fams expansion relative to branch 15:
 ``
 cat one_rate_report.out_fams.txt | grep "<16>" | sed 's/,/\n/g' | grep "-" | sed -e 's/\[[^][]*\]//g'
 ``
