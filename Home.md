@@ -1,18 +1,17 @@
-Welcome to the notostraca_genomics wiki!
+* exclude gene families with high intraspecific variance:
 
 while read line; do if grep -wvE "[0-9]{3}"; then echo $line; fi; done < gene_families_raw.lst > gene_families_less100.lst
 
+---
+
+* exclude lineage specific gene families:
+
 while read line; do a=$(echo $line | grep -wo "0" | wc -c); if [[ $a -le 24 ]]; then echo $line > gene_families_less100_over2otus.lst; fi; done < gene_families_less100.lst
 
-while read line; do echo -e "NA\t$line" >> gene_families_less100_over2otus.ref.lst; done < gene_families_less100_over2otus.lst
-
-
+---
 
 * CAFE comands:
 
-
-
----
 ``
 #!cafe
 load -i gene_families_def.lst -t 4 -l one_rate_log     
@@ -21,9 +20,8 @@ lambda -s -t  ((1,(((1,1)1,1)1,(((1,(1,1)1)1,1)1,(((1,1)1,1)1,1)1)1)1)1,(1,1)1);
 report one_rate_report
 ``
 
-
 ---
-* Extract just gene fams expansion relative to branch 15:
+* extract just gene fams expansion relative to branch 15:
 
 ``
 cat one_rate_report.out_fams.txt | grep "<16>" | sed 's/,/\n/g' | grep "-" | sed -e 's/\[[^][]*\]//g'
