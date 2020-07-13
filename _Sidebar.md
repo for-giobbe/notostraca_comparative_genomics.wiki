@@ -1,3 +1,3 @@
-[CAFE commands](https://github.com/for-giobbe/notostraca_comparative_genomics/wiki/Home/_edit)
+[CAFE commands](https://github.com/for-giobbe/notostraca_comparative_genomics/wiki)
 
 other oneliners
